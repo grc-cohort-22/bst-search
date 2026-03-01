@@ -1,3 +1,6 @@
+import java.util.LinkedList;
+import java.util.Queue;
+
 public class BstSearch {
     /**
      * Returns whether a binary search tree contains a given value.
@@ -17,6 +20,31 @@ public class BstSearch {
      * @throws NullPointerException if target is null
      */
     public static <T extends Comparable<T>> boolean contains(BinaryTreeNode<T> root, T target) {
+        if (root == null) return false;
+
+        if (target == null) throw new NullPointerException();
+
+        Queue<BinaryTreeNode<T>> queue = new LinkedList<>();
+
+        BinaryTreeNode<T> current = root;
+
+        queue.add(current);
+
+        while (!queue.isEmpty()) {
+            current = queue.poll();
+
+            if (target.equals(current.data)) {
+                return true;
+            }
+
+            if (current.left != null) {
+                queue.add(current.left);
+            }
+
+            if (current.right != null) {
+                queue.add(current.right);
+            }
+        }
         return false;
     }
 }
