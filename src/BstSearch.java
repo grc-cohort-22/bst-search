@@ -13,10 +13,26 @@ public class BstSearch {
      * @param <T> The type of the values held in the nodes
      * @param root the root of the binary search tree (assumed to be valid)
      * @param target the value to search for
-     * @return true if the target is contained in the tree, false otherwise
+    * @return true if the target is contained in the tree, false otherwise
      * @throws NullPointerException if target is null
      */
     public static <T extends Comparable<T>> boolean contains(BinaryTreeNode<T> root, T target) {
+        if (target == null) {
+            throw new NullPointerException("target cannot be null");
+        }
+
+        BinaryTreeNode<T> current = root;
+        while (current != null) {
+            int comparison = target.compareTo(current.data);
+            if (comparison == 0) {
+                return true;
+            } else if (comparison < 0) {
+                current = current.left;
+            } else {
+                current = current.right;
+            }
+        }
+
         return false;
     }
 }
