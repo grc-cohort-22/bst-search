@@ -17,6 +17,25 @@ public class BstSearch {
      * @throws NullPointerException if target is null
      */
     public static <T extends Comparable<T>> boolean contains(BinaryTreeNode<T> root, T target) {
+        if (root == null) return false;
+
+        BinaryTreeNode<T> current = root;
+
+
+        while (current != null) {
+            int compare = target.compareTo(current.data);
+
+            if (compare == 0) {
+                return true;
+            } else if (compare < 0) {
+                current = current.left;
+            } else {
+                current = current.right;
+            }
+        }
+
+        
+
         return false;
     }
 }
